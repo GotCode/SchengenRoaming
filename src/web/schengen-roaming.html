@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Schengen Roaming</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Schengen Roaming">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css" onload="document.documentElement.classList.add('fiok')">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#14171c;--mu:#6b7280;--ln:#e3e6ea;--ac:#2563eb;--ok:#b7ebc6;--no:#d9c4f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-t=dark]{--bg:#0f1115;--card:#1a1d23;--tx:#eef0f3;--mu:#98a0ab;--ln:#2a2e36;--ac:#6ea0ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+html{background:var(--bg)}
+body{max-width:680px;margin:0 auto;width:100%;background:var(--bg);color:var(--tx);font:16px -apple-system,system-ui,"Helvetica Neue",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+header h1{font-size:20px;margin:0}
+button,select,input{font:inherit;color:inherit}
+.ib{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:6px 12px}
+main{flex:1;overflow-y:auto;padding:0 14px 16px;-webkit-overflow-scrolling:touch}
+nav{display:flex;background:var(--card);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;padding:10px 0 8px;color:var(--mu);font-size:12px}
+nav button b{display:block;font-size:20px}
+nav button.on{color:var(--ac);font-weight:600}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px}
+.seg{display:flex;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:9px}
+.seg button.on{background:var(--ac);color:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px;text-align:center}
+.st small{display:block;color:var(--mu);font-size:11px}
+.st b{font-size:17px;display:block;margin-top:4px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ch button{background:none;border:0;font-size:26px;padding:0 12px;color:var(--ac)}
+.ch button:disabled{opacity:.25}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cg i{font-style:normal;color:var(--mu);font-size:12px;padding:2px}
+.cg u{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;font-size:14px;text-decoration:none;line-height:1.1}
+.cg u s{font-size:9px;text-decoration:none;opacity:.75;min-height:10px}
+u.ok{background:var(--ok);color:#1f2933}
+u.no{background:var(--no);color:#1f2933}
+u.trip{background:color-mix(in srgb,var(--ok) 70%,#000);color:#fff}
+u.ftd{box-shadow:inset 0 0 0 3px var(--ac)}
+u.edge{font-weight:900;font-size:16px}
+.fc{display:inline-flex;width:22px;height:22px;border-radius:50%;overflow:hidden;align-items:center;justify-content:center;font-size:16px;line-height:1;background-color:var(--bg);border:1px solid var(--ln);vertical-align:middle;margin-right:5px}
+u.tdy{outline:2px solid var(--ac);outline-offset:-2px}
+u.red{box-shadow:inset 0 0 0 3px #e11d48;border-radius:50%}
+u.yl{background:#fde047;color:#4a3500}
+u.dim{opacity:.5}
+u.or{box-shadow:inset 0 0 0 3px #f97316;border-radius:50%}
+.nx{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;text-align:center}
+.nx div{border-radius:7px;padding:3px 0}
+.nx small{display:block;font-size:8px;opacity:.7}
+.nx b{font-size:12px}
+.nx .ok{background:var(--ok);color:#1f2933}
+.nx .no{background:var(--no);color:#1f2933}
+
+u.sel{outline:3px solid var(--ac);outline-offset:-3px;font-weight:700}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:10px}
+.lg span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tlw{overflow-x:auto;padding:6px 0 4px}
+.tl{position:relative;height:190px}
+.tl div{position:absolute}
+.bar{top:30px;height:26px;border-radius:6px}
+.tk{top:62px;font-size:10px;color:var(--mu);border-left:1px solid var(--ln);padding-left:3px;height:26px}
+.td{top:14px;bottom:0;width:2px;background:#e11d48}
+.sb{border-radius:12px;padding:12px;background:color-mix(in srgb,var(--no) 55%,var(--card));color:var(--tx);margin-top:6px}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}
+input[type=text],input[type=date],select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg)}
+.dpf{display:flex;gap:6px;align-items:center;min-width:0}.dpf input[type=text]{flex:1;min-width:0;padding-left:10px;padding-right:4px;font-size:15px}.dpw{position:relative;flex:none;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ln);border-radius:10px;background:var(--card);font-size:18px}.dpw.off{opacity:.45}.dpw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pri{width:100%;background:var(--ac);color:#fff;border:0;border-radius:12px;padding:13px;margin-top:12px;font-weight:600}
+.sec{width:100%;background:none;border:1px solid var(--ln);border-radius:12px;padding:11px;margin-top:8px}
+.warn{background:#e11d4820;color:#e11d48;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:13px}
+.h{display:flex;gap:10px;align-items:flex-start}
+.h .m{flex:1}
+.h h3{margin:0 0 3px;font-size:16px}
+.h p{margin:2px 0;font-size:13px;color:var(--mu)}
+.h a{color:var(--ac);text-decoration:none}
+.chip{display:inline-block;font-size:11px;border-radius:8px;padding:2px 7px;background:var(--ok);color:#1f2933;margin-left:6px}
+.chip.na{background:var(--no);color:#1f2933}
+.chip.p{background:var(--no);color:#1f2933}
+.chip.c{background:var(--ac);color:#fff}
+.lk{background:none;border:0;font-size:26px;line-height:1;padding:2px 8px;color:var(--mu)}
+.h{position:relative}.mw{position:relative}
+span.fc.fi{width:22px;height:22px;background-size:cover;background-position:center}html.fiok .fc b{display:none}
+.dd{position:relative}.ddb{width:100%;display:flex;align-items:center;gap:2px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:15px}.ddb:disabled{opacity:.6}
+.ddl{position:absolute;left:auto;right:0;min-width:230px;top:46px;z-index:7;max-height:260px;overflow-y:auto;background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:0 8px 24px #0004;padding:4px}
+.ddl button{display:flex;align-items:center;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:8px;color:var(--tx);font-size:15px}.ddl .sel{background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.sws{display:flex;gap:8px;flex-wrap:wrap}.sw{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-size:14px}.sw i{width:20px;height:20px;border-radius:50%;border:1px solid #0003}.sw.on{border-color:var(--ac)}
+.menu{position:absolute;right:0;top:36px;z-index:6;background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:0 8px 24px #0004;min-width:160px;padding:4px}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px;border-radius:8px;color:var(--tx);font-size:15px}
+.menu button:disabled{opacity:.4}.menu .dn{color:#e11d48}
+.sheet{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:9}
+.sheet>div{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+input[type=color]{width:100%;height:42px;padding:2px;border-radius:10px;border:1px solid var(--ln);background:var(--bg)}
+.cr{text-align:center;color:var(--mu);font-size:12px;margin:14px 0 4px}
+.empty{text-align:center;color:var(--mu);padding:30px}
+@media(min-width:700px){body{border-left:1px solid var(--ln);border-right:1px solid var(--ln)}.cg u{font-size:16px}header h1{font-size:22px}}
+</style></head>
+<body>
+<header><h1>🛂 Schengen Roaming</h1><button class="ib" id="gear">⚙︎ Profile</button></header>
+<main id="app"></main>
+<nav id="nav"><button data-tab="cur"><b>📅</b>Roaming Window</button><button data-tab="trip"><b>✈️</b>Trip</button><button data-tab="his"><b>🗂</b>History</button></nav>
+<div id="modal"></div>
+<script>
+const $=s=>document.querySelector(s),DAY=864e5,p2=n=>String(n).padStart(2,'0');
+const D=s=>Math.floor(Date.parse(s+'T00:00:00Z')/DAY),F=d=>new Date(d*DAY).toISOString().slice(0,10);
+const L=d=>{const x=new Date(d*DAY),m=p2(x.getUTCMonth()+1),dd=p2(x.getUTCDate()),y=x.getUTCFullYear();return S.df=='int'?`${dd}/${m}/${y}`:`${m}/${dd}/${y}`};
+const Ls=d=>{const x=new Date(d*DAY),m=x.getUTCMonth()+1,dd=x.getUTCDate();return S.df=='int'?`${dd}/${m}`:`${m}/${dd}`};
+const fmtHint=()=>S.df=='int'?'DD/MM/YYYY':'MM/DD/YYYY';
+function parseD(t){t=String(t||'').trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/),y,mo,dd;
+ if(m){y=+m[1];mo=+m[2];dd=+m[3]}else{m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/);if(!m)return null;const a=+m[1],b=+m[2];[mo,dd]=S.df=='int'?[b,a]:[a,b];y=+m[3];if(y<100)y+=2000}
+ const x=new Date(Date.UTC(y,mo-1,dd));return x.getUTCFullYear()==y&&x.getUTCMonth()==mo-1&&x.getUTCDate()==dd?`${y}-${p2(mo)}-${p2(dd)}`:null}
+const todayD=()=>{const n=new Date();return D(n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate()))};let T=todayD();
+const C=("AT Austria,BE Belgium,BG Bulgaria,HR Croatia,CZ Czechia,DK Denmark,EE Estonia,FI Finland,FR France,DE Germany,GR Greece,HU Hungary,IS Iceland,IT Italy,LV Latvia,LI Liechtenstein,LT Lithuania,LU Luxembourg,MT Malta,NL Netherlands,NO Norway,PL Poland,PT Portugal,RO Romania,SK Slovakia,SI Slovenia,ES Spain,SE Sweden,CH Switzerland").split(',').map(x=>({c:x.slice(0,2),n:x.slice(3)}));
+const credit='<div class="cr">Flag icons: <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener">flag-icons</a> (MIT)</div>';
+let DD=null;
+const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt())),cn=c=>(C.find(x=>x.c==c)||{}).n||c;
+const fi=c=>`<span class="fc fi fis fi-${c.toLowerCase()}"><b style="font-weight:400">${flag(c)}</b></span>`;
+const dpick=(id,iso,dis)=>`<span class="dpw ${dis?'off':''}" title="Pick from calendar">📅<input type="date" id="${id}" aria-label="Pick date from calendar" value="${iso||''}" min="2000-01-01" max="2100-12-31" ${dis?'disabled':''}></span>`;
+const ddown=(f,v,dis)=>`<div class="dd"><button type="button" class="ddb" data-dd="${f}" ${dis?'disabled':''}>${fi(v)}<span style="flex:1">${cn(v)}</span><span>▾</span></button>${DD==f?`<div class="ddl">${C.map(x=>`<button type="button" class="${x.c==v?'sel':''}" data-pick="${f}:${x.c}">${fi(x.c)}${x.n}</button>`).join('')}</div>`:''}</div>`;
+let S={trips:[],df:'us',theme:'auto',ok:'#b7ebc6',no:'#d9c4f5',reg:F(T),tab:'cur',sub:'sch',cm:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('sr1')||'{}'))}catch(e){}
+if(S.df!='us'&&S.df!='int')S.df='us';   // date format: US MM/DD/YYYY (default) or International DD/MM/YYYY
+const OKC=[['Light green','#b7ebc6'],['Light pink','#f7c6d9'],['Light orange','#ffd6a5']],NOC=[['Light purple','#d9c4f5'],['Light gray','#d5d9df'],['Light khaki','#ece3a5']];
+if(!OKC.some(x=>x[1]==S.ok))S.ok=OKC[0][1];   // default: light green
+if(!NOC.some(x=>x[1]==S.no))S.no=NOC[0][1];   // default: light purple
+const save=()=>{try{localStorage.setItem('sr1',JSON.stringify(S))}catch(e){}};
+let M=null;
+let P={id:null,name:'',s:null,e:null,ec:'FR',xc:'FR',mo:0};
+function theme(){const d=S.theme=='dark'||(S.theme=='auto'&&matchMedia('(prefers-color-scheme:dark)').matches),r=document.documentElement;r.dataset.t=d?'dark':'light';r.style.setProperty('--ok',S.ok);r.style.setProperty('--no',S.no)}
+// ---- Schengen maths: 90 days in any rolling 180-day window
+function setOf(skip,extra){const s=new Set();S.trips.forEach(t=>{if(t.id!==skip)for(let d=D(t.s);d<=D(t.e);d++)s.add(d)});return s}
+function used(s,d){let n=0;for(let i=d-179;i<=d;i++)if(s.has(i))n++;return n}
+function stayFrom(set,d0){const h=new Set(set),cnt={};let last=d0-1;for(let d=d0;d<d0+760;d++){if(h.has(d)){if(used(h,d)>90)break}else if(dayInfo(h,d).k=='no')break;h.add(d);cnt[d]=used(h,d);last=d}return{last,cnt}}
+function proj(set){return{last:stayFrom(set,T).last}}
+// ---- calendar
+function cal(mo,fn,minMo){const b=new Date(new Date(T*DAY).getUTCFullYear(),new Date(T*DAY).getUTCMonth()+mo,1),y=b.getFullYear(),m=b.getMonth(),first=D(y+'-'+p2(m+1)+'-01'),dim=new Date(y,m+1,0).getDate(),off=(b.getDay()+6)%7;
+ let h=`<div class="ch"><button data-m="-1" ${mo<=minMo?'disabled':''}>‹</button><b>${b.toLocaleString('en',{month:'long',year:'numeric'})}</b><button data-m="1" ${mo>=23?'disabled':''}>›</button></div><div class="cg">`+[...'MTWTFSS'].map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(off);
+ for(let i=0;i<dim;i++){const d=first+i,c=fn(d);h+=`<u data-d="${d}" class="${c.c||''}">${i+1}<s>${c.n??''}</s></u>`}
+ return h+'</div>'}
+// ---- views
+const edgesOf=skip=>{const g=new Set();S.trips.forEach(t=>{if(t.id!==skip){g.add(D(t.s));g.add(D(t.e))}});return g};
+function dayInfo(set,d){if(set.has(d))return{k:'trip',n:Math.max(0,91-used(set,d))};
+ const s2=new Set(set).add(d);let ok=used(s2,d)<=90;
+ for(let e=d+1;ok&&e<d+180;e++)if(s2.has(e)&&used(s2,e)>90)ok=false;
+ return{k:ok?'ok':'no',n:ok?91-used(s2,d):0}}
+function next90(set,st){const h=new Set(set),a=[];for(let d=st;d<st+400;d++){h.add(d);const u=used(h,d);if(u>90){a.push({d,n:0});break}a.push({d,n:91-u})}return a}
+function mark180(set){if(!used(set,T))return 0;for(let d=T+1;d<T+900;d++)if(!used(set,d))return d;return 0}
+function winStart(anc){return anc-179}   // EC rule: the 180-day period looks back from the entry/control date (anc) - it starts anc-179; the 90-day period starts anc-89
+function nextWin(set){const last=stayFrom(set,T).last,s2=new Set(set);for(let d=T;d<=last;d++)s2.add(d);
+ let nxt=Math.max(last+1,T);while((s2.has(nxt)||dayInfo(s2,nxt).k=='no')&&nxt<last+400)nxt++;   // end of the Ineligible Stay stretch
+ const sf=stayFrom(s2,nxt),nx=[];for(let d=nxt;d<=sf.last;d++)nx.push({d,n:sf.last-d+1});nx.push({d:sf.last+1,n:0});
+ let ni=0;for(let d=last+1;d<nxt;d++)if(!set.has(d))ni++;
+ const inw=[...set].filter(d=>d<=T&&d>=T-179),refill=inw.length?Math.min(...inw)+180:0;   // oldest counted day stops counting 180 days after it
+ return{last,nxt,nx,ni,s2,refill}}
+function vCur(){const set=setOf(),p=proj(set),inS=set.has(T),left=Math.max(0,p.last-T+1),nt=S.trips.length,m180=mark180(set),nw=nextWin(set),nxt=nw.nxt,nx=nw.nx;const fut=S.trips.filter(t=>D(t.s)>T).sort((a,b)=>D(a.s)-D(b.s))[0],anc=fut?D(fut.s):T,ws=winStart(anc),wcnt=[...set].filter(d=>d>=ws&&d<=(fut?anc-1:anc)).length;const eg=edgesOf(),sd=[...set],mn=Math.min(...sd),mx=Math.max(...sd);const eN=nx[nx.length-1].d;
+ let h=`<div class="grid3"><div class="st"><small>${inS?'Must exit by':'Latest exit'}</small><b>${p.last<T?'Exit now':L(p.last)}</b></div><div class="st"><small>Days left to stay</small><b>${left}</b></div><div class="st"><small>Earliest next entry</small><b>${L(nxt)}</b></div></div>
+ <div class="seg"><button data-sub="sch" class="${S.sub=='sch'?'on':''}">Calendar</button><button data-sub="tl" class="${S.sub=='tl'?'on':''}">Timeline</button></div>`;
+ const expl=`<div class="card" style="font-size:13px;color:var(--mu)">Current 180-day window, counted back from ${fut?'your next planned entry':'today'} like the EC calculator (${L(ws)} – ${L(ws+179)}; start of the 90-day period: ${L(anc-89)}): <b style="color:var(--tx)">${wcnt} of 90 days used</b> ${fut?'before that entry':'(past + planned)'}.${fut?` Today (${L(T)}): <b style="color:var(--tx)">${used(set,T)} of 90</b> used in the 180 days up to today.`:''} Based on <b style="color:var(--tx)">${nt} saved trip${nt==1?'':'s'}</b> in History (${set.size} days inside Schengen, past and planned). Entry and exit days count; days outside never reset the allowance.<br><b style="color:var(--tx)">Nothing resets when you leave.</b> The 180 days are counted backwards from each day you check, so the window slides and every stay day stops counting 180 days after it – your allowance comes back one day at a time.${nw.refill?` Next day refills on <b style="color:var(--tx)">${L(nw.refill)}</b>.`:''}<br>If you use all 90 days (Latest exit ${p.last<T?'now':L(p.last)}) you cannot re-enter for <b style="color:var(--tx)">${nw.ni}</b> days (${L(nw.last+1)} – ${L(nxt-1)}). Earliest next entry: <b style="color:var(--tx)">${L(nxt)}</b>, then a max consecutive stay of <b style="color:var(--tx)">${nx[0].n}</b> days. Rule of thumb: 90 days in, 90 days out is always safe.${m180?` <br><span style="color:#f97316">🟠 180-day mark: <b>${L(m180)}</b></span> – every saved stay is now older than 180 days, so the full 90 days are available again. Before this date the allowance comes back gradually, one day for each old stay day that leaves the 180-day look-back.`:` <br><span style="color:#16a34a">🟢 No stays in the last 180 days – the full 90 days are available now (planned trips still count on the days they happen).</span>`}</div>`;
+ const n90=`<div class="card"><b>Then max consecutive stay (from the earliest next entry)</b><div style="font-size:13px;color:var(--mu);margin:4px 0 8px">${L(nxt)} → ${L(eN-(nx[nx.length-1].n?0:1))} · count <b style="color:var(--tx)">${nx[0].n} → 0</b> (0 = Ineligible Stay)</div><div class="nx">${nx.map(x=>`<div class="${x.n?'ok':'no'}"><small>${Ls(x.d)}</small><b>${x.n}</b></div>`).join('')}</div></div>`;
+ if(S.sub=='sch'){h+='<div class="card">'+cal(S.cm,d=>{const c={c:d==T?'tdy':''};if(d<T){if(set.has(d)){c.c+=' trip';c.n=Math.max(0,91-used(set,d))}return c}
+  const r=dayInfo(set,d);c.c+=' '+(r.k=='trip'?'ok':r.k);c.n=r.n;if(d>=T&&set.has(d))c.c+=' ftd';if(d>=T&&eg.has(d))c.c+=' edge';if(!set.has(d)&&sd.length&&d>mn&&d<mx&&!(m180&&d>=m180))c.n='';if(d==m180)c.c+=' or';if(d==p.last)c.c+=' red';return c},-24)+`<div class="lg"><span style="--c:color-mix(in srgb,var(--ok) 70%,#000)">Past trip</span><span style="--c:var(--ok)">Eligible Stay incl. saved future trips (90 → 1)</span><span style="--c:var(--no)">Ineligible Stay</span><span style="--c:var(--ac)">Saved future trip (bold = entry/exit)</span><span style="--c:#e11d48">Latest exit</span></div></div>${expl}`}
+ else{const d0=T-180,N=600,px=4;let b='',k0=null,a=0;
+  const col={trip:'color-mix(in srgb,var(--ok) 70%,#000)',ok:'var(--ok)',ft:'var(--ok)',no:'var(--no)'};
+  const flush=z=>{if(k0)b+=`<div class="bar" style="left:${(a-d0)*px}px;width:${(z-a)*px}px;background:${col[k0]};${k0=='ft'?'border:3px solid var(--ac);box-sizing:border-box;border-radius:4px':''}"></div>`};
+  for(let d=d0;d<=d0+N;d++){const k=d<T?(set.has(d)?'trip':''):dayInfo(set,d).k.replace('trip','ft');if(k!==k0||d==d0+N){flush(d);k0=k;a=d}}
+  S.trips.forEach(t=>{const a=D(t.s);if(D(t.e)>=d0&&a<d0+N)b+=`<div style="left:${(Math.max(a,d0)-d0)*px}px;top:8px;font-size:10px;white-space:nowrap;color:var(--mu)">${(t.name||'Trip').slice(0,18)}</div>`});
+  for(let d=d0;d<d0+N;d++){const x=new Date(d*DAY);if(x.getUTCDate()==1)b+=`<div class="tk" style="left:${(d-d0)*px}px">${x.toLocaleString('en',{month:'short',timeZone:'UTC'})}/${p2(x.getUTCFullYear()%100)}</div>`}
+  {let ia=null;for(let d=nw.last+1;d<=nxt;d++){const inel=d<nxt&&!set.has(d);if(inel&&ia===null)ia=d;if(!inel&&ia!==null){b+=`<div class="bar" title="Ineligible Stay ${L(ia)} – ${L(d-1)} · ${d-ia} days total" style="left:${(ia-d0)*px}px;width:${(d-ia)*px}px;background:repeating-linear-gradient(135deg,var(--no) 0 5px,transparent 5px 9px);border:1px solid var(--no);box-sizing:border-box"></div>`;ia=null}}}
+  {const wsd=Math.max(ws,d0),wl=(wsd-d0)*px,w1=(ws+180-wsd)*px,ww=180*px,fs=ws+180,fl=(fs-d0)*px;window.TLX=(T-d0)*px-120;
+   b+=`<div title="${L(ws)} – ${L(ws+179)}" style="left:${wl}px;width:${w1}px;top:94px;height:10px;border:2px dotted #c2410c;border-top:none;box-sizing:border-box"></div><div style="left:${wl+w1-300}px;width:300px;top:107px;text-align:right;font-size:11px;line-height:14px;color:#c2410c">Current 180-day window<br>${L(ws)} – ${L(ws+179)} · ${wcnt}/90 days used</div>`;
+   b+=`<div title="${L(fs)} – ${L(fs+179)}" style="left:${fl}px;width:${ww}px;top:142px;height:10px;border:2px solid #f97316;border-top:none;box-sizing:border-box"></div><div style="left:${fl+ww-300}px;width:300px;top:155px;text-align:right;font-size:11px;line-height:14px;color:#f97316">Next 180-day window<br>${L(fs)} – ${L(fs+179)} · ${[...set].filter(d=>d>=fs&&d<=fs+179).length}/90 days used</div>`}
+  b+=`<div class="td" style="left:${(T-d0)*px}px"></div>`;if(m180&&m180<d0+N)b+=`<div class="td" style="left:${(m180-d0)*px}px;background:#f97316"></div><div style="left:${(m180-d0)*px+4}px;top:0;font-size:10px;color:#f97316;white-space:nowrap">Full 90 days refilled · ${L(m180)}</div>`;
+  h+=`<div class="card"><b>Rolling 90-day allowance</b><div class="tlw" id="tlw"><div class="tl" style="width:${N*px}px">${b}</div></div><div class="lg"><span style="--c:color-mix(in srgb,var(--ok) 70%,#000)">Past trips</span><span style="--c:var(--ok)">Eligible Stay incl. saved future trips</span><span style="--c:var(--no)">Ineligible Stay</span><span style="--c:#e11d48">Today</span><span style="--c:#c2410c">Current 180-day window (dotted bracket)</span><span style="--c:#f97316">Next 180-day window (solid bracket, follows the current one)</span></div><div class="sb">⏭ Earliest next entry <b>${L(nxt)}</b> (after the Ineligible Stay)<br><small>then max stay ${nx[0].n} days · Latest exit ${p.last<T?'now':L(p.last)} · Ineligible Stay ${nw.ni} days (${L(nw.last+1)} – ${L(nxt-1)}, striped)</small></div></div>${n90}`}
+ return h}
+function vTrip(){const sv=S.trips.find(t=>t.id==P.id),lk=!!(sv&&sv.locked),fn=tripCls(),s=P.s?D(P.s):0,e=P.e?D(P.e):0;
+ const opts=v=>C.map(x=>`<option value="${x.c}" ${x.c==v?'selected':''}>${flag(x.c)} ${x.n}</option>`).join('');
+ return `<div class="card">${cal(P.mo,fn,P.id?-24:0)}
+ <div class="lg"><span style="--c:var(--ok)">Eligible Stay</span><span style="--c:var(--no)">Ineligible Stay</span><span style="--c:#fde047">Plan not eligible</span><span style="--c:#e11d48">Must exit by</span><span style="--c:#f97316">Full 90 days refilled</span><span style="--c:var(--ac)">Entry / exit</span></div></div>
+ <div class="card"><b>Trip Details</b>${P.id?`<div class="sb" style="margin:8px 0 0;display:flex;justify-content:space-between;align-items:center;gap:8px"><span>✏️ Saved trip · ${lk?'🔒 Locked – read-only':'🔓 Unlocked – you can edit'}${sv.upd||sv.reg?` · edited ${L(D(sv.upd||sv.reg))}`:''}</span><button class="ib" data-lock="${P.id}">${lk?'Unlock':'Lock'}</button></div>`:''}
+ <label>Trip name</label><input type="text" id="tn" value="${(P.name||'').replace(/"/g,'&quot;')}" placeholder="e.g. Summer in Italy" ${lk?'disabled':''}>
+ <div class="st" style="margin-top:10px"><small>Total days in Schengen</small><b id="dd">${s&&e&&e>=s?e-s+1:s?1:0}</b></div>
+ <label>Entry date &amp; country</label><div class="row"><div class="dpf"><input type="text" id="ed" inputmode="numeric" autocomplete="off" placeholder="${fmtHint()}" value="${P.s?L(D(P.s)):''}" ${lk?'disabled':''}>${dpick('edp',P.s,lk)}</div>${ddown('ec',P.ec,lk)}</div>
+ <label>Exit date &amp; country</label><div class="row"><div class="dpf"><input type="text" id="xd" inputmode="numeric" autocomplete="off" placeholder="${fmtHint()}" value="${P.e?L(D(P.e)):''}" ${lk?'disabled':''}>${dpick('xdp',P.e,lk)}</div>${ddown('xc',P.xc,lk)}</div>
+ <div id="wn">${warn()}</div>
+ ${lk?'<p style="color:var(--mu);font-size:13px">Locked – tap Unlock above to edit.</p>':'<button class="pri" id="sv">Save to Trip History</button>'}
+ ${P.id&&!lk?'<button class="sec" id="dl" style="color:#e11d48">Delete this trip</button>':''}${P.id?'<button class="sec" id="nw">New trip plan</button>':''}</div>`}
+const cd=r=>r<=90?91-r:0;
+const single=(set,d)=>used(set,d)+(set.has(d)?0:1);
+const dimCls=(base,d)=>base.has(d)?(single(base,d)<=90?' ok dim':' no dim'):(dayInfo(base,d).k=='ok'?' ok dim':' no dim');
+function tripCls(){const base=setOf(P.id),s=P.s?D(P.s):0,e=P.e?D(P.e):0;
+ const m18=mark180(base),eg=edgesOf(P.id),mark=(d,c)=>{if(d==m18)c.c+=' or';if(d==T)c.c+=' tdy';if(d>=T&&base.has(d))c.c+=' ftd';if(d>=T&&eg.has(d))c.c+=' edge';if(d==s||d==e)c.c+=' sel';return c};
+ if(s&&e&&e>=s){const full=new Set(base);for(let d=s;d<=e;d++)full.add(d);let red=0;
+  for(let d=s;d<=e;d++)if(used(full,d)>90){red=d-1;break}
+  const broken=[...full].filter(x=>x>e&&used(full,x)>90);   // later saved days this plan would push over 90
+  return d=>{const c={c:''},r=single(full,d);c.n=cd(r);
+   if(d>=s&&d<=e)c.c+=r<=90&&!broken.some(x=>d>=x-179)?' ok':' yl';else if(d>=T)c.c+=dimCls(base,d);
+   if(d==red)c.c+=' red';return mark(d,c)}}
+ if(s){const sf=stayFrom(base,s),rem=sf.cnt,last=sf.last;
+  return d=>{const c={c:''};
+   if(d>=s){c.c+=d<=last?' ok':' no';c.n=d<=last?91-rem[d]:0;if(d==last)c.c+=' red'}
+   else if(d>=T){c.c+=dimCls(base,d);c.n=cd(single(base,d))}
+   return mark(d,c)}}
+ const p=proj(base);
+ return d=>{const c={c:''};if(d>=T){c.c+=dimCls(base,d);c.n=cd(single(base,d));if(d==p.last)c.c+=' red'}return mark(d,c)}}
+function warn(){if(!P.s)return'';const s=D(P.s),sf=stayFrom(setOf(P.id),s),lim=sf.last-s+1,until=lim>0?`up to <b>${lim}</b> day${lim==1?'':'s'} (until ${L(sf.last)})`:'<b>no days</b>',ok='background:color-mix(in srgb,var(--ok) 60%,var(--card))';
+ if(!P.e||D(P.e)<s)return`<div class="sb" style="${ok}">Entry ${L(s)}: stay allowed ${until}.</div>`;
+ const e=D(P.e),full=setOf(P.id);for(let d=s;d<=e;d++)full.add(d);
+ let peak=0,bad=0,end=Math.min(Math.max(e,...full),e+179);for(let d=s;d<=end;d++)if(full.has(d)){const u=used(full,d);if(d<=e)peak=Math.max(peak,u);if(u>90&&!bad)bad=d}
+ return bad?`<div class="warn">⚠️ Not eligible: more than 90 days inside the 180-day period ending ${L(bad)}. From this entry date the stay may last ${until}.</div>`:`<div class="sb" style="${ok}">✅ Eligible. Peak use in a rolling 180-day period: <b>${peak}/90</b> days (all your other trips counted). From this entry date the stay may last ${until}.</div>`}
+function tripOk(t,set){for(let d=D(t.s);d<=D(t.e);d++)if(used(set,d)>90)return false;return true}
+function vHis(){const ts=[...S.trips].sort((a,b)=>b.s.localeCompare(a.s));if(!ts.length)return'<div class="empty">No trips yet.<br>Plan one in the Trip tab.</div>';
+ const m=c=>`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cn(c)+' Schengen')}" target="_blank" rel="noopener">${fi(c)}${cn(c)}</a>`;
+ const hs=setOf();return ts.map(t=>{const a=D(t.s),z=D(t.e),ok=tripOk(t,hs),red=!ok&&D(t.e)>=T,st=z<T?'':a>T?'p':'c',lab=z<T?'Past':a>T?'Planned':'Current';
+  return`<div class="card h" data-open="${t.id}"><div class="m"><h3><span style="${red?'color:#e11d48':''}">${t.name||'Untitled'}</span><span class="chip ${ok?'':'na'}">${lab}${ok?'':' · Ineligible Stay'}</span><span class="chip" style="background:var(--bg);color:var(--mu);border:1px solid var(--ln)">${t.locked?'🔒 Locked':'🔓 Unlocked'}</span></h3><p>${L(a)} → ${L(z)} · <b>${z-a+1} days</b></p><p>Check-in ${m(t.ec)}</p><p>Check-out ${m(t.xc)}</p>${t.upd||t.reg?`<p>Last edited ${L(D(t.upd||t.reg))}</p>`:''}</div><div class="mw"><button class="lk" data-menu="${t.id}" aria-label="Options" title="Options">⋮</button>${M==t.id?`<div class="menu"><button data-act="lock:${t.id}">${t.locked?'🔓 Unlock':'🔒 Lock'}</button><button class="dn" data-act="del:${t.id}" ${t.locked?'disabled title="Unlock to delete"':''}>🗑️ Delete</button><button data-act="show:${t.id}">👁️ Show</button></div>`:''}</div></div>`}).join('')}
+function render(){theme();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab==S.tab));
+ $('#app').innerHTML=S.tab=='cur'?vCur():S.tab=='trip'?vTrip():vHis();
+ const w=$('#tlw');if(w)w.scrollLeft=(window.TLX!=null?window.TLX:180*5-300)}
+const sw=(k,L)=>L.map(([n,h])=>`<button class="sw ${S[k]==h?'on':''}" data-col="${k}:${h}"><i style="background:${h}"></i>${n}</button>`).join('');
+function settings(){$('#modal').innerHTML=`<div class="sheet"><div><h2 style="margin-top:0">Profile settings</h2>
+ <label>App color scheme</label><select id="th"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select>
+ <label>Date format</label><div class="sws"><button class="sw ${S.df=='us'?'on':''}" data-df="us">US · MM/DD/YYYY</button><button class="sw ${S.df=='int'?'on':''}" data-df="int">International · DD/MM/YYYY</button></div>
+ <label>Eligible Stay color</label><div class="sws">${sw('ok',OKC)}</div>
+ <label>Ineligible Stay color</label><div class="sws">${sw('no',NOC)}</div>
+ <button class="sec" id="hopen" style="margin-top:12px">History file: save / load…</button><button class="pri" id="cl">Done</button><div class="cr">Schengen Roaming · Version 1.3.0</div><div class="cr" style="margin-top:0">(c) 2026 by Code4Food with AI</div>${credit}</div></div>`;
+ $('#th').value=S.theme}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let QF=null;
+function ask(text,label,fn){QF=fn||null;$('#modal').innerHTML=`<div class="sheet"><div><h3 style="margin:0 0 12px;font-weight:600">${text}</h3>${fn?`<button class="pri" id="qok" style="background:#e11d48;margin-top:0">${label}</button><button class="sec" id="qno">Cancel</button>`:`<button class="pri" id="qno" style="margin-top:0">OK</button>`}</div></div>`}
+const okIso=t=>typeof t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t)&&!isNaN(Date.parse(t+'T00:00:00Z'));
+const histJSON=()=>JSON.stringify({app:'Schengen Roaming',version:'1.3.0',exported:new Date().toISOString(),settings:{df:S.df,theme:S.theme,ok:S.ok,no:S.no},trips:S.trips},null,2);
+function exportHist(){const name='schengen-roaming-history-'+F(T)+'.json';try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([histJSON()],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}return name}
+function importHist(text){let d;try{d=JSON.parse(text)}catch(e){return 'This is not a valid history file (the JSON could not be read).'}
+ const list=Array.isArray(d)?d:d&&d.trips;if(!Array.isArray(list))return 'No trips were found in this file.';
+ let add=0,upd=0,skip=0;
+ for(const t of list){if(!t||!okIso(t.s)||!okIso(t.e)||D(t.e)<D(t.s)||!C.some(x=>x.c==t.ec)||!C.some(x=>x.c==t.xc)){skip++;continue}
+  const o={id:String(t.id||'i'+Date.now()+Math.random().toString(36).slice(2,6)),name:String(t.name||'Untitled trip').slice(0,60),s:t.s,e:t.e,ec:t.ec,xc:t.xc,locked:!!t.locked,upd:okIso(t.upd)?t.upd:F(T)};
+  const i=S.trips.findIndex(x=>x.id==o.id);if(i<0){S.trips.push(o);add++}else if((S.trips[i].upd||'')<=o.upd){S.trips[i]=o;upd++}else skip++}
+ const st=d&&d.settings;if(st){if(st.df=='us'||st.df=='int')S.df=st.df;if(['auto','light','dark'].includes(st.theme))S.theme=st.theme;if(OKC.some(x=>x[1]==st.ok))S.ok=st.ok;if(NOC.some(x=>x[1]==st.no))S.no=st.no}
+ save();theme();render();return `Imported ${add} new and ${upd} updated trip${add+upd==1?'':'s'}${skip?', '+skip+' skipped':''}.`}
+function histModal(){$('#modal').innerHTML=`<div class="sheet"><div><h2 style="margin-top:0">History file</h2><p style="color:var(--mu);font-size:13px;margin:0 0 10px">Save your trips to a .json file on this device and load them back later. It also moves trips between devices.</p><button class="pri" id="hx" style="margin-top:0">Save history to file</button><button class="sec" id="hl">Load history from file…</button><input type="file" id="hf" accept=".json,application/json" hidden><label>History text (copy it, or paste a saved history here)</label><textarea id="ht" rows="6" style="width:100%;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);padding:8px;font:12px monospace">${esc(histJSON())}</textarea><button class="sec" id="hp">Import from the text above</button><div id="hm" style="margin-top:8px;font-size:13px;color:var(--mu)"></div><button class="pri" id="cl">Done</button></div></div>`}
+function openTrip(tr){P={id:tr.id,name:tr.name,s:tr.s,e:tr.e,ec:tr.ec,xc:tr.xc,mo:0};const d=new Date(D(tr.s)*DAY);P.mo=Math.max(-24,Math.min(23,(d.getUTCFullYear()-new Date(T*DAY).getUTCFullYear())*12+d.getUTCMonth()-new Date(T*DAY).getUTCMonth()));S.tab='trip';render();$('#app').scrollTop=0}
+document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let x;
+ if(q('a'))return;
+ if(x=q('[data-dd]')){DD=DD==x.dataset.dd?null:x.dataset.dd;return render()}
+ if(x=q('[data-pick]')){const[g,c]=x.dataset.pick.split(':');P[g]=c;if(g=='ec')P.xc=c;DD=null;return render()}
+ if(DD&&!q('.ddl')){DD=null;render();if(!q('[data-tab]'))return}
+ if(M&&!q('.menu')&&!q('[data-menu]')){M=null;render();if(!q('[data-tab]'))return}
+ if(q('#qok')){const f=QF;QF=null;$('#modal').innerHTML='';if(f)f();return}
+ if(q('#qno')){QF=null;$('#modal').innerHTML='';return}
+ if(q('#hopen'))return histModal();
+ if(q('#hx')){const n=exportHist();$('#hm').textContent='Saved as '+n+' (check your Downloads or Files app). If nothing downloaded, copy the text above into a .json file.';return}
+ if(q('#hl')){$('#hf').click();return}
+ if(q('#hp')){$('#hm').textContent=importHist($('#ht').value);$('#ht').value=histJSON();return}
+ if(x=q('[data-df]')){S.df=x.dataset.df;save();settings();render();return}
+ if(x=q('[data-col]')){const[k,h]=x.dataset.col.split(':');S[k]=h;save();theme();settings();render();return}
+ if(q('#gear'))return settings();
+ if(q('#cl')){$('#modal').innerHTML='';return}
+ if(x=q('[data-tab]')){S.tab=x.dataset.tab;save();return render()}
+ if(x=q('[data-sub]')){S.sub=x.dataset.sub;save();return render()}
+ if(x=q('[data-m]')){const v=+x.dataset.m;if(S.tab=='cur')S.cm+=v;else P.mo+=v;return render()}
+ if(x=q('[data-d]')){if(S.tab!='trip'||(P.id&&(S.trips.find(t=>t.id==P.id)||{}).locked))return;const d=+x.dataset.d;
+  if(!P.s||P.e)P.s=F(d),P.e=null;else if(d<D(P.s))P.s=F(d);else P.e=F(d);return render()}
+ if(x=q('[data-lock]')){const tr=S.trips.find(t=>t.id==x.dataset.lock);tr.locked=!tr.locked;save();return render()}
+ if(x=q('[data-menu]')){M=M==x.dataset.menu?null:x.dataset.menu;return render()}
+ if(x=q('[data-act]')){const[a,id]=x.dataset.act.split(':'),tr=S.trips.find(t=>t.id==id);M=null;if(!tr)return render();
+  if(a=='lock'){tr.locked=!tr.locked;save();return render()}
+  if(a=='del'){render();if(!tr.locked)ask('Delete trip "'+esc(tr.name||'Untitled')+'"?','Delete',()=>{S.trips=S.trips.filter(t=>t.id!=tr.id);if(P.id==tr.id)P={id:null,name:'',s:null,e:null,ec:'FR',xc:'FR',mo:0};save();render()});return}
+  if(a=='show')return openTrip(tr)}
+ if(x=q('[data-open]'))return openTrip(S.trips.find(t=>t.id==x.dataset.open));
+ if(q('#dl')){ask('Delete this trip?','Delete',()=>{S.trips=S.trips.filter(t=>t.id!=P.id);P={id:null,name:'',s:null,e:null,ec:'FR',xc:'FR',mo:0};S.tab='his';save();render()});return}
+ if(q('#nw')){P={id:null,name:'',s:null,e:null,ec:'FR',xc:'FR',mo:0};return render()}
+ if(q('#sv')){if(!P.s||!P.e||D(P.e)<D(P.s))return ask('Pick valid entry and exit dates.');
+  const doSave=()=>{const o={id:P.id||String(Date.now()),name:P.name||'Untitled trip',s:P.s,e:P.e,ec:P.ec,xc:P.xc,locked:false,upd:F(T)};
+   const i=S.trips.findIndex(t=>t.id==o.id);if(i>=0){o.locked=S.trips[i].locked;S.trips[i]=o}else S.trips.push(o);
+   P={id:null,name:'',s:null,e:null,ec:'FR',xc:'FR',mo:0};S.tab='his';save();render()};
+  if(warn().includes('class="warn"'))return ask('This plan would overstay the 90/180 rule. Save anyway?','Save anyway',doSave);
+  return doSave()}});
+document.addEventListener('input',e=>{const i=e.target.id;
+ if(i=='tn')P.name=e.target.value;
+ 
+ if(i=='th'){S.theme=e.target.value;save();theme()}
+   if(i=='co'||i=='cx'||i=='th')render.skip=1});
+document.addEventListener('click',e=>{const t=e.target;if(t&&t.type=='date'&&t.showPicker){try{t.showPicker()}catch(_){}}});
+document.addEventListener('change',e=>{const i=e.target.id;if(i=='th')render();if(i=='hf'){const fl=e.target.files[0];if(fl)fl.text().then(t=>{$('#hm').textContent=importHist(t);$('#ht').value=histJSON()});return}if(i=='edp'||i=='xdp'){const v=e.target.value;if(v){const k=i=='edp'?'s':'e';P[k]=v;if(k=='s'&&P.e&&D(P.e)<D(v))P.e=null}render();return}if(i=='ed'||i=='xd'){const v=e.target.value.trim(),iso=v?parseD(v):null;if(v&&!iso){render();return ask('Please enter the date as '+fmtHint()+'.')}P[i=='ed'?'s':'e']=iso;render()}});
+// apple-touch-icon generated at runtime
+try{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');g.fillStyle='#2563eb';g.fillRect(0,0,180,180);g.font='100px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('🛂',90,96);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL();document.head.appendChild(l)}catch(e){}
+function newDay(){const t=todayD();if(t!==T){T=t;if(!document.querySelector('#modal .sheet'))render()}}
+function armMidnight(){const n=new Date(),ms=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2)-n;setTimeout(()=>{newDay();armMidnight()},Math.max(1000,Math.min(ms,2147483000)))}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});addEventListener('focus',newDay);addEventListener('pageshow',newDay);armMidnight();
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+render();
+</script></body></html>

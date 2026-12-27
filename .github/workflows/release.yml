@@ -1,0 +1,22 @@
+name: Release packages
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements-dev.txt pyflakes
+      - run: python -m playwright install --with-deps chromium
+      - name: Tag must equal VERSION
+        run: test "v$(cat VERSION)" = "${GITHUB_REF_NAME}"
+      - run: python ci/run_ci.py
+      - run: python tools/release_notes.py > notes.md
+      - name: Publish release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "${GITHUB_REF_NAME}" dist/*.zip dist/*-offline.html --title "Schengen Roaming ${GITHUB_REF_NAME}" --notes-file notes.md
