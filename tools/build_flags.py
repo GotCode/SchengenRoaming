@@ -10,7 +10,7 @@ Usage : python build_flags.py --static static/flag-icons
         python build_flags.py --standalone ../schengen-roaming.html ../schengen-roaming-offline.html
 Options: --src node_modules/flag-icons   (package folder)   --all-ratios (keep 4x3 as well as the square 1x1 flags)
 """
-import argparse, base64, os, re, shutil, urllib.request
+import argparse, base64, os, re, urllib.request
 
 SCHENGEN = "at be bg hr cz dk ee fi fr de gr hu is it lv li lt lu mt nl no pl pt ro sk si es se ch".split()
 CDN = "https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2"
@@ -44,7 +44,7 @@ def parse(css, ratios):
             keep.append(rule); continue                          # base rule
         if not all(c in SCHENGEN for c in codes):
             dropped |= codes; continue
-        if "4x3" not in ratios and f"/4x3/" in rule: continue    # square-only build drops the 4x3 background
+        if "4x3" not in ratios and "/4x3/" in rule: continue    # square-only build drops the 4x3 background
         keep.append(rule)
     return "".join(keep), dropped
 
