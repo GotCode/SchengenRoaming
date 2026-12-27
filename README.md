@@ -66,3 +66,4 @@ comes back one day at a time. 90 days in followed by 90 days out is always safe.
 
 > This app is a planning aid, not legal advice. Border authorities decide; verify with the official
 > [EC short-stay calculator](https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-calculator_en).
+# SchengenRoaming
