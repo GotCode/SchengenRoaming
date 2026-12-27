@@ -458,7 +458,7 @@ def trip():
 
 @app.route("/export")
 def export():
-    data = dict(app="Schengen Roaming", version="1.3.0", settings=dict(df=dfmt(), theme=setting("theme", "auto"), ok=pref("ok"), no=pref("no")),
+    data = dict(app="Schengen Roaming", version="1.3.1", settings=dict(df=dfmt(), theme=setting("theme", "auto"), ok=pref("ok"), no=pref("no")),
                 trips=[dict(id=t["id"], name=t["name"], s=t["entry_date"], e=t["exit_date"], ec=t["entry_cc"], xc=t["exit_cc"], locked=bool(t["locked"]), upd=t["updated"]) for t in trips()])
     return Response(json.dumps(data, indent=2), mimetype="application/json",
                     headers={"Content-Disposition": f'attachment; filename="schengen-roaming-history-{F(T())}.json"'})
@@ -546,7 +546,7 @@ def settings():
             f'<select name="theme"><option value="auto" {sel("auto")}>Automatic</option><option value="light" {sel("light")}>Light</option><option value="dark" {sel("dark")}>Dark</option></select>'
             + '<label>Date format</label><div class="sws">' + "".join(f'<label class="sw"><input type="radio" name="df" value="{v}" {"checked" if v == dfmt() else ""}><span>{n}</span></label>' for v, n in (("us", "US &middot; MM/DD/YYYY"), ("int", "International &middot; DD/MM/YYYY"))) + "</div>"
             + sw("ok", "Eligible Stay color", OK_COLORS) + sw("no", "Ineligible Stay color", NO_COLORS) +
-            '<button class="pri">Save settings</button><div class="cr">Schengen Roaming &middot; Version 1.3.0</div><div class="cr" style="margin-top:0">(c) 2026 by Code4Food with AI</div>' + CREDIT + '</form>')
+            '<button class="pri">Save settings</button><div class="cr">Schengen Roaming &middot; Version 1.3.1</div><div class="cr" style="margin-top:0">(c) 2026 by Code4Food with AI</div>' + CREDIT + '</form>')
     return layout(body, "")
 
 @app.route("/icon.png")

@@ -226,13 +226,13 @@ function settings(){$('#modal').innerHTML=`<div class="sheet"><div><h2 style="ma
  <label>Date format</label><div class="sws"><button class="sw ${S.df=='us'?'on':''}" data-df="us">US · MM/DD/YYYY</button><button class="sw ${S.df=='int'?'on':''}" data-df="int">International · DD/MM/YYYY</button></div>
  <label>Eligible Stay color</label><div class="sws">${sw('ok',OKC)}</div>
  <label>Ineligible Stay color</label><div class="sws">${sw('no',NOC)}</div>
- <button class="sec" id="hopen" style="margin-top:12px">History file: save / load…</button><button class="pri" id="cl">Done</button><div class="cr">Schengen Roaming · Version 1.3.0</div><div class="cr" style="margin-top:0">(c) 2026 by Code4Food with AI</div>${credit}</div></div>`;
+ <button class="sec" id="hopen" style="margin-top:12px">History file: save / load…</button><button class="pri" id="cl">Done</button><div class="cr">Schengen Roaming · Version 1.3.1</div><div class="cr" style="margin-top:0">(c) 2026 by Code4Food with AI</div>${credit}</div></div>`;
  $('#th').value=S.theme}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let QF=null;
 function ask(text,label,fn){QF=fn||null;$('#modal').innerHTML=`<div class="sheet"><div><h3 style="margin:0 0 12px;font-weight:600">${text}</h3>${fn?`<button class="pri" id="qok" style="background:#e11d48;margin-top:0">${label}</button><button class="sec" id="qno">Cancel</button>`:`<button class="pri" id="qno" style="margin-top:0">OK</button>`}</div></div>`}
 const okIso=t=>typeof t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t)&&!isNaN(Date.parse(t+'T00:00:00Z'));
-const histJSON=()=>JSON.stringify({app:'Schengen Roaming',version:'1.3.0',exported:new Date().toISOString(),settings:{df:S.df,theme:S.theme,ok:S.ok,no:S.no},trips:S.trips},null,2);
+const histJSON=()=>JSON.stringify({app:'Schengen Roaming',version:'1.3.1',exported:new Date().toISOString(),settings:{df:S.df,theme:S.theme,ok:S.ok,no:S.no},trips:S.trips},null,2);
 function exportHist(){const name='schengen-roaming-history-'+F(T)+'.json';try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([histJSON()],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}return name}
 function importHist(text){let d;try{d=JSON.parse(text)}catch(e){return 'This is not a valid history file (the JSON could not be read).'}
  const list=Array.isArray(d)?d:d&&d.trips;if(!Array.isArray(list))return 'No trips were found in this file.';

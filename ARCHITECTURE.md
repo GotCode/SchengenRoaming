@@ -1,4 +1,4 @@
-# Schengen Roaming — Architecture & Technology Specification (v1.3.0)
+# Schengen Roaming — Architecture & Technology Specification (v1.3.1)
 
 ## 1. Purpose and constraints
 A personal tool that answers “how many Schengen days do I have left, and when can I come back?” using the official rolling
@@ -76,7 +76,7 @@ Service-worker cache name embeds the version, so a new release installs a fresh 
 
 ## 10. Manual device checklist (not automatable here)
 iPhone: Safari → Share → Add to Home Screen → launch → airplane mode → app still opens → add trip → relaunch → trip persists → export history file.
-Windows: Edge → Install app → launch from Start → disconnect network → opens → Profile shows 1.3.0.
+Windows: Edge → Install app → launch from Start → disconnect network → opens → Profile shows 1.3.1.
 
 ## 11. Known limits and decisions
 - localStorage can be cleared by the OS/browser under storage pressure or by “clear site data”; hence the history-file backup.
@@ -84,7 +84,7 @@ Windows: Edge → Install app → launch from Start → disconnect network → o
 - Two engines (JS, Python) are intentionally duplicated; the cross-engine test prevents drift. Future option: one JS engine in Python via a shared spec file.
 - No licence chosen yet (owner’s decision); third-party notices in `THIRD_PARTY_NOTICES.md`.
 
-## Rule notes (1.3.0)
+## Rule notes (1.3.1)
 - Saved/planned days are validated like new ones: `stay_from`/`stayFrom` stop the day before a saved stay would exceed 90 in its own 180-day window.
 - Trip calendar: a selected plan day is green only if the plan and every later saved day it affects stay at or under 90; otherwise it is shown as Ineligible.
 - Warning scan is limited to the proposed exit + 179 days (later days cannot be affected beyond that).

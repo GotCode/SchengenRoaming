@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.1] - 2026-12-27
+- CI fixes: pyflakes clean-up, a race in the history-import browser test, fuller failure output. No app behaviour change.
+- Release workflow builds the GitHub release notes from the matching CHANGELOG section.
+
 ## [1.3.0] - 2026-12-27
 - Rolling 90-day allowance: month labels now include the year (Jan/27).
 - Ineligible Stay tooltip shows the total days.
