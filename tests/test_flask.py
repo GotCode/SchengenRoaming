@@ -80,7 +80,6 @@ class Flask(unittest.TestCase):
         r = self.c.post("/trip", data=dict(act="refresh", ed="2026-03-01", xd="03/05/2026", ec="FR", xc="FR", setec="IT"))   # ISO text as the picker writes it
         h = r.get_data(as_text=True)
         self.assertIn("03/01/2026", h); self.assertEqual(h.count('value="2026-03-01"'), 1)
-        m = self.m
         self.assertIn("Italy", h.split("Entry date")[1].split("Exit date")[0]); self.assertIn("Italy", h.split("Exit date")[1])
 
 

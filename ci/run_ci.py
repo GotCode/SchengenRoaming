@@ -8,7 +8,7 @@
 Stages: version, lint, js, unit, build, drift, e2e, package.   Exit code 0 = green. Writes ci/report.md.
 Needs: Python 3.10+, `pip install -r requirements-dev.txt`, Node.js (JS syntax stage), `playwright install chromium` (e2e).
 """
-import argparse, filecmp, glob, hashlib, io, json, os, py_compile, re, shutil, socket, subprocess, sys, tempfile, time, urllib.request, zipfile
+import argparse, glob, hashlib, os, py_compile, re, shutil, socket, subprocess, sys, tempfile, time, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -18,7 +18,7 @@ PY = sys.executable
 
 def sh(*cmd, cwd=ROOT, env=None, timeout=600):
     r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
-    if r.returncode: raise AssertionError(f"{' '.join(cmd)}\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
+    if r.returncode: raise AssertionError(f"{' '.join(cmd)}\n{r.stdout[-3000:]}\n{r.stderr[-6000:]}")
     return r.stdout + r.stderr
 
 
@@ -42,7 +42,7 @@ def st_lint():
     files = [f for pat in ("src/python/*.py", "tools/*.py", "ci/*.py", "tests/*.py") for f in glob.glob(P(pat))]
     for f in files: py_compile.compile(f, doraise=True)
     try:
-        out = sh(PY, "-m", "pyflakes", *files); extra = " + pyflakes"
+        sh(PY, "-m", "pyflakes", *files); extra = " + pyflakes"
     except AssertionError as e:
         if "No module named pyflakes" in str(e): extra = " (pyflakes not installed, skipped)"
         else: raise
@@ -99,8 +99,8 @@ def st_drift():
 
 
 def st_e2e():
-    try: import playwright  # noqa
-    except ImportError: return "SKIP playwright not installed"
+    import importlib.util
+    if not importlib.util.find_spec("playwright"): return "SKIP playwright not installed"
     out = sh(PY, "-m", "unittest", "test_pwa", "test_e2e", cwd=P("tests"), timeout=900)
     return re.search(r"Ran \d+ tests?", out).group(0) + " (PWA files, offline reload, install metadata, delete/lock, date format, history file, JS=Python engine, sandboxed frame)"
 

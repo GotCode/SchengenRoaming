@@ -1,4 +1,4 @@
-import importlib.util, os, sys, tempfile
+import importlib.util, os, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = open(os.path.join(ROOT, "VERSION")).read().strip()
 TODAY = "2026-10-08"
